@@ -3,6 +3,9 @@
 add_newline = false
 
 format = "$directory$os$git_branch$git_status$nodejs$rust$golang$php $character"
+#oma lisäys timestamp ja komennon kesto oikeaan laitaan:
+#lisätty myös aivan alas [time] ja [cmd_duration]
+right_format = "$cmd_duration$time"
 
 [os]
 disabled = false
@@ -55,3 +58,16 @@ format = "[$symbol $version](purple) "
 success_symbol = "[❯](green)"
 error_symbol   = "[❯](red)"
 vimcmd_symbol  = "[❮](blue)"
+
+#oma lisäys, Command execution duration
+[cmd_duration]
+min_time = 500              # Only show if command takes longer than 500ms
+format = "[$duration]($style) "
+style = "bold yellow"
+
+#oma lisäys, Timestamp
+[time]
+disabled = false            # Time is disabled by default in Starship
+time_format = "%H:%M:%S"    # 24-hour format (e.g., 14:30:05)
+format = "[$time]($style)"
+style = "bold bright-black"

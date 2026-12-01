@@ -1,3 +1,5 @@
+# Omat lisäykset
+
 # Better ls
 alias ls='eza --icons auto'
 
